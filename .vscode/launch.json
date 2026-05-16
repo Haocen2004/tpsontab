@@ -1,0 +1,93 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Client",
+      "presentation": {
+        "group": "Mod Development - tpsontab",
+        "order": 0
+      },
+      "projectName": "tpsontab",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dtpsontab%%G:\\Documents\\GitHub\\tpsontab\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Data",
+      "presentation": {
+        "group": "Mod Development - tpsontab",
+        "order": 1
+      },
+      "projectName": "tpsontab",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\dataRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dtpsontab%%G:\\Documents\\GitHub\\tpsontab\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "GameTestServer",
+      "presentation": {
+        "group": "Mod Development - tpsontab",
+        "order": 2
+      },
+      "projectName": "tpsontab",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dtpsontab%%G:\\Documents\\GitHub\\tpsontab\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Server",
+      "presentation": {
+        "group": "Mod Development - tpsontab",
+        "order": 3
+      },
+      "projectName": "tpsontab",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@G:\\Documents\\GitHub\\tpsontab\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dtpsontab%%G:\\Documents\\GitHub\\tpsontab\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    }
+  ]
+}

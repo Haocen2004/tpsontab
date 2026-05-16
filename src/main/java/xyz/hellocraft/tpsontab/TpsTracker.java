@@ -5,10 +5,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundTabListPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.server.ServerLifecycleHooks;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 public class TpsTracker {
 
@@ -16,15 +15,13 @@ public class TpsTracker {
     private static Component cachedFooter = null;
 
     @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void onServerTick(ServerTickEvent.Post event) {
         if (++tickCounter < 20) return;
         tickCounter = 0;
 
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null) return;
+        MinecraftServer server = event.getServer();
 
-        double mspt = calculateMspt(server);
+        double mspt = server.getCurrentSmoothedTickTime();
         if (mspt <= 0) return;
 
         double tps = Math.min(20.0, 1000.0 / mspt);
@@ -41,19 +38,6 @@ public class TpsTracker {
         if (cachedFooter != null && event.getEntity() instanceof ServerPlayer player) {
             player.connection.send(new ClientboundTabListPacket(Component.empty(), cachedFooter));
         }
-    }
-
-    private static double calculateMspt(MinecraftServer server) {
-        long sum = 0;
-        int count = 0;
-        for (long t : server.tickTimes) {
-            if (t > 0) {
-                sum += t;
-                count++;
-            }
-        }
-        if (count == 0) return -1;
-        return (sum / (double) count) / 1_000_000.0;
     }
 
     private static Component buildColoredFooter(double tps, double mspt) {
